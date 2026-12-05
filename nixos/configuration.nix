@@ -66,6 +66,7 @@
   services = {
     automatic-timezoned.enable = true;
     blueman.enable = true;
+    udisks2.enable = true;
 
     kmonad = {
       enable = true;
@@ -113,6 +114,7 @@
   };
 
   hardware.graphics.enable = true;
+  hardware.steam-hardware.enable = true;
 
   programs = {
     bash.enable = false;

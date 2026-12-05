@@ -17,8 +17,8 @@
     brightnessctl
     dbeaver-bin # database manager (temporary)
     direnv # per-directory environments
-    easyeffects # TEMPORARILY HERE: can turn stereo sound into mono
     dragon-drop # for drag and drop support
+    easyeffects # TEMP: can turn stereo sound into mono
     firefox
     fzf # fuzzy finder
     ghc # haskell compiler
@@ -44,6 +44,15 @@
     wine # windows compatibility layer
     wl-clipboard # wayland clipboard utils
   ];
+
+  services.udiskie = {
+    enable = true;
+    settings = {
+      # Workaround for
+      # https://github.com/nix-community/home-manager/issues/632
+      program_options.file_manager = "${pkgs.yazi}/bin/yazi";
+    };
+  };
 
   dconf.settings = {
     # System-wide dark theme.
