@@ -51,8 +51,9 @@
       theme = "catppuccin_mocha";
     };
 
-    languages = {
-      language-server.purescript-language-server = {
+    languages.language-server = {
+      clangd.args = [ "--experimental-modules-support" ];
+      purescript-language-server = {
         config.purescript.addNpmPath = true;
       };
     };
